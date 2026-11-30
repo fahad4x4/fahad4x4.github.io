@@ -1,0 +1,12 @@
+# نظام
+.DS_Store
+Thumbs.db
+
+# أرشيفات ونسخ
+*.zip
+*.tar.gz
+*.bak
+
+# node (إن استُخدم لاحقاً)
+node_modules/
+*.log
