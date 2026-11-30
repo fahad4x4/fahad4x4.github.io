@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فهد الغثبر — Fahad ALGhathbar</title>
-<meta name="description" content="أدوات عملية للمستخدم العربي، إضافات GetSimple CMS، وسكربتات لينكس — Fahad ALGhathbar portfolio">
+<meta name="description" content="تطبيقات أندرويد وأدوات عملية للمستخدم العربي، إضافات GetSimple CMS، وسكربتات لينكس — Fahad ALGhathbar portfolio">
 <meta property="og:title" content="فهد الغثبر — Fahad ALGhathbar">
 <meta property="og:description" content="أدوات عملية للمستخدم العربي، إضافات GetSimple CMS، وسكربتات لينكس">
 <meta name="theme-color" content="#0d1117">
@@ -138,6 +138,22 @@ h2 span{color:var(--mute);font-size:.95rem;font-weight:400;letter-spacing:.01em;
 .small .card{padding:16px 18px}
 .small .card h3{font-size:1.02rem}
 
+/* بطاقة NutDay المميزة */
+.card.feat{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap}
+.card.feat .body{flex:1;min-width:250px;display:flex;flex-direction:column}
+.card.feat h3{display:flex;align-items:center;gap:10px;font-size:1.22rem;text-align:start}
+.card.feat h3 img{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);flex:none}
+.card.feat .shot{
+  flex:0 0 132px;width:132px;margin:0 auto;border-radius:14px;
+  border:1px solid var(--line);box-shadow:var(--shadow)
+}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.acts .btn{font-size:.9rem;padding:7px 16px}
+@media (max-width:640px){
+  .card.feat{gap:16px}
+  .card.feat .shot{flex:0 0 104px;width:104px}
+}
+
 footer{text-align:center;color:var(--mute);padding:56px 0 40px;border-top:1px solid var(--line);margin-top:72px;font-size:.95rem}
 footer .wrap{line-height:1.8}
 
@@ -168,7 +184,7 @@ footer .wrap{line-height:1.8}
 <header><div class="wrap">
 <img class="avatar" src="https://github.com/fahad4x4.png" alt="فهد الغثبر" width="112" height="112">
 <h1>فهد الغثبر <small>Fahad ALGhathbar · @fahad4x4</small></h1>
-<p class="tag">أبني أدوات صغيرة وعملية للمستخدم العربي، وإضافات لـ GetSimple CMS، وسكربتات تسهّل الحياة على لينكس.
+<p class="tag">أبني تطبيقات أندرويد وأدوات صغيرة وعملية للمستخدم العربي، وإضافات لـ GetSimple CMS، وسكربتات تسهّل الحياة على لينكس.
 <span class="en">Small, practical tools for Arabic users, GetSimple CMS, and Linux. Based in Riyadh 🇸🇦</span></p>
 <div class="btns">
 <a class="btn p" href="https://github.com/fahad4x4">GitHub</a>
@@ -179,7 +195,9 @@ footer .wrap{line-height:1.8}
 <main class="wrap">
 <h2 class="reveal">أبرز المشاريع <span>Featured</span></h2>
 <div class="grid">
-<a class="card reveal" href="https://github.com/fahad4x4/solus-helper"><h3>Solus Helper (sol)</h3><p>أمر واحد سهل لإدارة Solus من الطرفية: تثبيت، تحديث، رجوع، إصلاح، بقائمة عربية.</p><p class="en">One friendly command for eopkg, in Arabic &amp; English.</p><div class="chips"><span class="chip">Bash</span><span class="chip">Solus</span><span class="chip">New</span></div></a>
+<!-- NutDay: حدّث اسم ملف الـAPK هنا عند إصدار نسخة جديدة -->
+<div class="card feat reveal"><img class="shot" src="nutday/editor.jpg" alt="شاشة تحرير في NutDay" width="132" height="295" loading="lazy"><div class="body"><h3><img src="nutday/icon.png" alt="" width="38" height="38">NutDay Camera</h3><p>صوّر مقطع واحد، اضغط الزر ثلاث مرات، واحصل على فيلم مربع قصير بعناوين وستيكرات وحركة حقيقية من الكاميرا. يعمل بدون إنترنت وبدون حساب.</p><p class="en">Android app: three camera moments, one shareable square mini-movie. Offline, no account, free.</p><div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">CameraX</span><span class="chip">v1.1.0</span><span class="chip">New</span></div><div class="acts"><a class="btn p" href="https://github.com/fahad4x4/NutDay/releases/latest/download/NutDay-1.1.0-release.apk">⬇ تحميل APK</a><a class="btn" href="https://github.com/fahad4x4/NutDay">الكود المصدري</a></div></div></div>
+<a class="card reveal" href="https://github.com/fahad4x4/solus-helper"><h3>Solus Helper (sol)</h3><p>أمر واحد سهل لإدارة Solus من الطرفية: تثبيت، تحديث، رجوع، إصلاح، بقائمة عربية.</p><p class="en">One friendly command for eopkg, in Arabic &amp; English.</p><div class="chips"><span class="chip">Bash</span><span class="chip">Solus</span></div></a>
 <a class="card reveal" href="https://github.com/fahad4x4/global-motion-banner"><h3>Global Motion Banner</h3><p>بانرات متحركة وثابتة وسلايدر لـ GetSimple CMS مع جدولة واستهداف للصفحات.</p><p class="en">Marquee, fade, slider &amp; sticky banners with scheduling.</p><div class="chips"><span class="chip">PHP</span><span class="chip">GetSimple</span><span class="chip">v2.2</span></div></a>
 <a class="card reveal" href="https://github.com/fahad4x4/Visitor-Counter"><h3>Visitor Counter</h3><p>عداد زوار وإحصائيات يومية للوحة تحكم GetSimple CMS CE.</p><p class="en">Visitor statistics plugin for GetSimple CMS CE.</p><div class="chips"><span class="chip">PHP</span><span class="chip">GetSimple</span></div></a>
 <a class="card reveal" href="https://github.com/fahad4x4/TripSplit"><h3>TripSplit</h3><p>تقسيم مصاريف الرحلات الجماعية بعدل: صندوق مشترك، تسويات، وتقارير PDF.</p><p class="en">Fair group trip expense splitting with PDF reports.</p><div class="chips"><span class="chip">PHP</span><span class="chip">RTL</span></div></a>
