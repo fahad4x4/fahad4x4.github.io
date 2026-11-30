@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,225 +15,95 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 (function(){
-  var saved=null;
-  try{saved=localStorage.getItem('fahad4x4-theme')}catch(e){}
+  var theme=null,lang=null;
+  try{theme=localStorage.getItem('fahad4x4-theme');lang=localStorage.getItem('fahad4x4-lang')}catch(e){}
   var sysLight=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;
-  var t=saved||(sysLight?'light':'dark');
-  document.documentElement.setAttribute('data-theme',t);
-  document.documentElement.setAttribute('data-resolved',t);
+  document.documentElement.setAttribute('data-theme',theme||(sysLight?'light':'dark'));
+  var L=lang||'ar';
+  document.documentElement.setAttribute('data-lang',L);
+  document.documentElement.setAttribute('dir',L==='ar'?'rtl':'ltr');
+  document.documentElement.setAttribute('lang',L);
 })();
 </script>
 <style>
-/* ══ GitHub Primer tokens — dark (default) ══════════════════════ */
-:root{
-  color-scheme:dark;
-  --canvas:#0d1117;
-  --canvas-subtle:#161b22;
-  --canvas-overlay:#1c2128;
-  --border:#30363d;
-  --border-muted:#21262d;
-  --border-active:#fd8c73;
-  --fg:#e6edf3;
-  --fg-muted:#8b949e;
-  --accent:#2f81f7;
-  --accent-emphasis:#1f6feb;
-  --success:#238636;
-  --success-border:rgba(240,246,252,.1);
-  --btn-bg:#21262d;
-  --btn-border:#363b42;
-  --btn-hover:#30363d;
-  --shadow:none;
-  --header-bg:rgba(13,17,23,.82);
-  --chip-bg:rgba(56,139,253,.15);
-  --chip-fg:#2f81f7;
-}
-/* ══ GitHub Primer tokens — light ═══════════════════════════════ */
-html[data-theme="light"]{
-  color-scheme:light;
-  --canvas:#ffffff;
-  --canvas-subtle:#f6f8fa;
-  --canvas-overlay:#ffffff;
-  --border:#d0d7de;
-  --border-muted:#d8dee4;
-  --border-active:#fd8c73;
-  --fg:#1f2328;
-  --fg-muted:#656d76;
-  --accent:#0969da;
-  --accent-emphasis:#0969da;
-  --success:#1f883d;
-  --success-border:rgba(27,31,36,.15);
-  --btn-bg:#f6f8fa;
-  --btn-border:rgba(27,31,36,.15);
-  --btn-hover:#f3f4f6;
-  --header-bg:rgba(255,255,255,.82);
-  --chip-bg:rgba(9,105,218,.1);
-  --chip-fg:#0969da;
-}
-
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--canvas);
-  color:var(--fg);
-  font-family:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
-  font-size:15px;
-  line-height:1.75;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-h1,h2,h3{margin:0;font-weight:600;line-height:1.4}
+:root{color-scheme:dark;--canvas:#0d1117;--canvas-subtle:#161b22;--border:#30363d;--border-muted:#21262d;--border-active:#fd8c73;--fg:#e6edf3;--fg-muted:#8b949e;--accent:#2f81f7;--accent-emphasis:#1f6feb;--success:#238636;--success-border:rgba(240,246,252,.1);--btn-bg:#21262d;--btn-border:#363b42;--btn-hover:#30363d;--header-bg:rgba(13,17,23,.82)}
+html[data-theme="light"]{color-scheme:light;--canvas:#ffffff;--canvas-subtle:#f6f8fa;--border:#d0d7de;--border-muted:#d8dee4;--border-active:#fd8c73;--fg:#1f2328;--fg-muted:#656d76;--accent:#0969da;--accent-emphasis:#0969da;--success:#1f883d;--success-border:rgba(27,31,36,.15);--btn-bg:#f6f8fa;--btn-border:rgba(27,31,36,.15);--btn-hover:#f3f4f6;--header-bg:rgba(255,255,255,.82)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--fg);font-family:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2{margin:0;font-weight:600;line-height:1.4}
 ::selection{background:var(--accent-emphasis);color:#fff}
 :focus-visible{outline:2px solid var(--accent-emphasis);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1012px;margin:0 auto;padding:0 16px}
 .icon{width:16px;height:16px;fill:currentColor;vertical-align:-3px;flex:none}
-
-/* ══ شريط علوي ثابت (GitHub global nav) ═══════════════════════ */
-.topbar{
-  position:sticky;top:0;z-index:30;
-  background:var(--header-bg);
-  -webkit-backdrop-filter:saturate(180%) blur(3px);
-  backdrop-filter:saturate(180%) blur(3px);
-  border-bottom:1px solid var(--border);
-}
+html[data-lang="ar"] .en{display:none!important}
+html[data-lang="en"] .ar{display:none!important}
+html[data-lang="en"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,"IBM Plex Sans Arabic",sans-serif}
+.pin-desc .en,.repo-desc .en,.bio .en{display:block}
+.topbar{position:sticky;top:0;z-index:30;background:var(--header-bg);-webkit-backdrop-filter:saturate(180%) blur(3px);backdrop-filter:saturate(180%) blur(3px);border-bottom:1px solid var(--border)}
 .topbar .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:600;font-size:14px}
 .brand:hover{text-decoration:none;opacity:.85}
 .brand img{width:26px;height:26px;border-radius:50%;border:1px solid var(--border)}
 .topnav{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
-.topnav a{
-  color:var(--fg);font-size:14px;font-weight:500;padding:6px 10px;border-radius:6px;
-  transition:background .2s ease;
-}
+.topnav a{color:var(--fg);font-size:14px;font-weight:500;padding:6px 10px;border-radius:6px;transition:background .2s ease}
 .topnav a:hover{background:var(--btn-hover);text-decoration:none}
-.iconbtn{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:32px;height:32px;padding:0;border-radius:6px;cursor:pointer;
-  background:transparent;border:1px solid transparent;color:var(--fg-muted);
-  transition:background .2s ease,color .2s ease;
-}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:32px;padding:0 8px;border-radius:6px;cursor:pointer;background:transparent;border:1px solid transparent;color:var(--fg-muted);font:inherit;font-size:13px;font-weight:600;transition:background .2s ease,color .2s ease}
 .iconbtn:hover{background:var(--btn-hover);color:var(--fg)}
 .iconbtn .moon{display:none}
 html[data-theme="light"] .iconbtn .moon{display:block}
 html[data-theme="light"] .iconbtn .sun{display:none}
-
-/* ══ رأس الملف الشخصي ═════════════════════════════════════════ */
 .profile{display:flex;gap:24px;padding:32px 0 24px;align-items:flex-start;flex-wrap:wrap}
-.avatar{
-  width:128px;height:128px;border-radius:50%;flex:none;
-  border:1px solid var(--border);background:var(--canvas-subtle);
-}
+.avatar{width:128px;height:128px;border-radius:50%;flex:none;border:1px solid var(--border);background:var(--canvas-subtle)}
 .profile-body{flex:1;min-width:260px}
 .name{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .name h1{font-size:26px;letter-spacing:-.01em}
 .handle{color:var(--fg-muted);font-size:20px;font-weight:400;direction:ltr}
-.bio{margin:10px 0 0;color:var(--fg);max-width:56ch}
-.bio .en{display:block;color:var(--fg-muted);font-size:14px;direction:ltr;text-align:start;margin-top:6px}
+.bio{margin:10px 0 0;max-width:60ch}
+.bio .en{color:var(--fg-muted);font-size:14px;margin-top:6px}
 .meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--fg-muted);font-size:14px}
-.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta span,.meta a{display:inline-flex;align-items:center;gap:6px;color:var(--fg-muted)}
+.meta a:hover{color:var(--accent)}
 .profile-actions{display:flex;gap:8px;margin-inline-start:auto;align-items:flex-start;flex-wrap:wrap}
-
-/* ══ أزرار GitHub ═════════════════════════════════════════════ */
-.btn{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 16px;font-size:14px;font-weight:500;font-family:inherit;
-  color:var(--fg);background:var(--btn-bg);
-  border:1px solid var(--btn-border);border-radius:6px;
-  cursor:pointer;text-decoration:none;
-  transition:background .2s ease,border-color .2s ease;
-}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:5px 16px;font-size:14px;font-weight:500;font-family:inherit;color:var(--fg);background:var(--btn-bg);border:1px solid var(--btn-border);border-radius:6px;cursor:pointer;text-decoration:none;transition:background .2s ease,border-color .2s ease}
 .btn:hover{background:var(--btn-hover);text-decoration:none}
-.btn.primary{
-  color:#fff;background:var(--success);border-color:var(--success-border);
-}
+.btn.primary{color:#fff;background:var(--success);border-color:var(--success-border)}
 .btn.primary:hover{filter:brightness(1.08)}
-.btn:active{transform:none}
-
-/* ══ تبويبات (Underline nav) ══════════════════════════════════ */
-.tabs{
-  display:flex;gap:8px;border-bottom:1px solid var(--border);
-  margin-bottom:24px;overflow-x:auto;
-}
-.tabs a{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:8px 12px;font-size:14px;color:var(--fg);
-  border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;
-}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--border);margin-bottom:24px;overflow-x:auto}
+.tabs a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:14px;color:var(--fg);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs a:hover{background:var(--canvas-subtle);border-radius:6px 6px 0 0;text-decoration:none}
 .tabs a[aria-current="page"]{font-weight:600;border-bottom-color:var(--border-active)}
-
-/* ══ عناوين الأقسام ══════════════════════════════════════════ */
-.section-title{
-  display:flex;align-items:center;gap:8px;
-  font-size:16px;font-weight:600;margin:8px 0 12px;color:var(--fg);
-}
-.section-title .count{
-  font-size:12px;font-weight:500;color:var(--fg);
-  background:var(--canvas-subtle);border:1px solid var(--border);
-  border-radius:2em;padding:0 7px;
-}
-
-/* ══ بطاقات المستودعات المثبّتة (Pinned) ══════════════════════ */
+.section-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;margin:8px 0 12px}
+.section-title .count{font-size:12px;font-weight:500;color:var(--fg);background:var(--canvas-subtle);border:1px solid var(--border);border-radius:2em;padding:0 7px}
 .pinned{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:32px}
-.pin{
-  border:1px solid var(--border);border-radius:6px;
-  background:var(--canvas);padding:16px;
-  display:flex;flex-direction:column;gap:8px;min-height:172px;
-}
+.pin{border:1px solid var(--border);border-radius:6px;background:var(--canvas);padding:16px;display:flex;flex-direction:column;gap:8px;min-height:172px}
 .pin-head{display:flex;align-items:center;gap:8px;min-width:0}
 .pin-head .icon{color:var(--fg-muted)}
 .pin-head a{font-size:14px;font-weight:600;color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pin-badge{
-  font-size:12px;font-weight:500;color:var(--fg-muted);
-  border:1px solid var(--border);border-radius:2em;padding:0 7px;flex:none;
-}
+.pin-badge,.repo-badge{font-size:12px;font-weight:500;color:var(--fg-muted);border:1px solid var(--border);border-radius:2em;padding:0 7px;flex:none}
 .pin-desc{margin:0;font-size:13px;line-height:1.65;color:var(--fg-muted);flex:1}
-.pin-desc .en{display:block;direction:ltr;text-align:start;font-size:12px;margin-top:4px;opacity:.9}
+.pin-desc .en{font-size:12px;margin-top:4px}
 .pin-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--fg-muted)}
-.pin-foot .lang,.pin-foot .lic{display:inline-flex;align-items:center;gap:5px}
+.pin-foot .lang,.pin-foot .lic,.pin-foot .upd{display:inline-flex;align-items:center;gap:5px}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .pin-actions{display:flex;gap:8px;margin-top:4px}
 .pin-actions .btn{padding:3px 12px;font-size:12px}
-
-/* ══ صفوف المستودعات (Repositories list) ══════════════════════ */
 .repolist{border-top:1px solid var(--border-muted);margin-bottom:16px}
 .repo{padding:16px 0;border-bottom:1px solid var(--border-muted)}
 .repo-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .repo-head .icon{color:var(--fg-muted)}
 .repo-head a{font-size:15px;font-weight:600;color:var(--accent)}
-.repo-badge{
-  font-size:12px;font-weight:500;color:var(--fg-muted);
-  border:1px solid var(--border);border-radius:2em;padding:0 7px;
-}
 .repo-desc{margin:6px 0 8px;font-size:13px;line-height:1.65;color:var(--fg-muted)}
 .repo-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--fg-muted)}
-.repo-meta .lang,.repo-meta .lic,.repo-meta .upd{display:inline-flex;align-items:center;gap:5px}
-.repo-meta .upd{color:var(--fg-muted)}
-
-footer{
-  border-top:1px solid var(--border);margin-top:40px;padding:24px 0 48px;
-  color:var(--fg-muted);font-size:12px;
-}
+.repo-meta .lang,.repo-meta .upd{display:inline-flex;align-items:center;gap:5px}
+footer{border-top:1px solid var(--border);margin-top:40px;padding:24px 0 48px;color:var(--fg-muted);font-size:12px}
 footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
-footer a{color:var(--fg-muted)}
-footer a:hover{color:var(--accent)}
-footer .en{direction:ltr;display:inline-block}
-
-@media (max-width:640px){
-  .profile{gap:16px;padding:24px 0 16px}
-  .avatar{width:64px;height:64px}
-  .name h1{font-size:20px}
-  .handle{font-size:16px}
-  .profile-actions{margin-inline-start:0;width:100%}
-  .topnav a{padding:6px}
-  .pinned{grid-template-columns:1fr}
-}
+footer a{color:var(--fg-muted)}footer a:hover{color:var(--accent)}
+@media (max-width:640px){.profile{gap:16px;padding:24px 0 16px}.avatar{width:80px;height:80px}.name h1{font-size:20px}.handle{font-size:16px}.profile-actions{margin-inline-start:0;width:100%}.pinned{grid-template-columns:1fr}.topnav a{padding:6px}}
 </style>
 </head>
 <body>
 
-<!-- ══ الشريط العلوي ══ -->
 <div class="topbar">
   <div class="wrap">
     <a class="brand" href="/">
@@ -241,65 +111,47 @@ footer .en{direction:ltr;display:inline-block}
       <span>fahad4x4</span>
     </a>
     <nav class="topnav">
-      <a href="#pinned">المثبّتة</a>
-      <a href="#repositories">المستودعات</a>
+      <a href="#pinned"><span class="ar">المثبّتة</span><span class="en">Pinned</span></a>
+      <a href="#repositories"><span class="ar">المستودعات</span><span class="en">Repositories</span></a>
       <a href="https://github.com/fahad4x4">GitHub</a>
-      <button class="iconbtn" id="themeToggle" type="button" aria-label="تبديل المظهر">
-        <svg class="icon sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13ZM0 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8Zm13 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8ZM2.34 2.34a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06L2.34 3.4a.75.75 0 0 1 0-1.06Zm9.2 9.2a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 1 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06Zm2.12-9.2a.75.75 0 0 1 0 1.06L12.6 4.46a.75.75 0 0 1-1.06-1.06l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.2 9.2a.75.75 0 0 1 0 1.06L3.4 13.66a.75.75 0 1 1-1.06-1.06l1.06-1.06a.75.75 0 0 1 1.06 0Z"/></svg>
-        <svg class="icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Z"/></svg>
+      <button class="iconbtn" id="langToggle" type="button" aria-label="Switch language">
+        <span class="ar">EN</span><span class="en">عربي</span>
       </button>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Toggle theme"><svg class="icon sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13ZM0 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8Zm13 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8ZM2.34 2.34a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06L2.34 3.4a.75.75 0 0 1 0-1.06Zm9.2 9.2a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 1 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06Zm2.12-9.2a.75.75 0 0 1 0 1.06L12.6 4.46a.75.75 0 0 1-1.06-1.06l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.2 9.2a.75.75 0 0 1 0 1.06L3.4 13.66a.75.75 0 1 1-1.06-1.06l1.06-1.06a.75.75 0 0 1 1.06 0Z"/></svg><svg class="icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Z"/></svg></button>
     </nav>
   </div>
 </div>
 
 <main class="wrap">
 
-  <!-- ══ رأس الملف الشخصي ══ -->
   <header class="profile">
     <img class="avatar" src="https://github.com/fahad4x4.png" alt="فهد الغثبر" width="128" height="128">
     <div class="profile-body">
       <div class="name">
-        <h1>فهد الغثبر</h1>
+        <h1><span class="ar">فهد الغثبر</span><span class="en">Fahad ALGhathbar</span></h1>
         <span class="handle">@fahad4x4</span>
       </div>
       <p class="bio">
-        أبني تطبيقات أندرويد وأدوات صغيرة وعملية للمستخدم العربي، وإضافات لـ GetSimple CMS، وسكربتات تسهّل الحياة على لينكس.
-        <span class="en">Small, practical tools for Arabic users, GetSimple CMS and Linux.</span>
+        <span class="ar">أبني تطبيقات أندرويد وأدوات صغيرة وعملية للمستخدم العربي، وإضافات لـ GetSimple CMS، وسكربتات تسهّل الحياة على لينكس.</span>
+        <span class="en">I build Android apps and small practical tools for Arabic users, GetSimple CMS plugins, and Linux scripts that make daily work easier.</span>
       </p>
       <div class="meta">
-        <span>
-          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10Zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
-          الرياض
-        </span>
-        <a href="https://github.com/fahad4x4?tab=repositories">
-          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
-          19 مستودعاً
-        </a>
+        <span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10Zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg><span class="ar">الرياض</span><span class="en">Riyadh</span></span>
+        <a href="https://github.com/fahad4x4?tab=repositories"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg><span class="ar">19 مستودعاً</span><span class="en">19 repositories</span></a>
       </div>
     </div>
     <div class="profile-actions">
-      <a class="btn primary" href="https://github.com/fahad4x4">متابعة</a>
-      <a class="btn" href="https://abufaisal.info">✈️ فهد المسافر</a>
+      <a class="btn primary" href="https://github.com/fahad4x4"><span class="ar">متابعة</span><span class="en">Follow</span></a>
+      <a class="btn" href="https://abufaisal.info">✈️ <span class="ar">فهد المسافر</span><span class="en">Travel blog</span></a>
     </div>
   </header>
 
-  <!-- ══ التبويبات ══ -->
-  <nav class="tabs" aria-label="أقسام الصفحة">
-    <a href="#pinned" aria-current="page">
-      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.456.734a1.75 1.75 0 0 1 2.826.504l.613 1.327a3.081 3.081 0 0 0 2.084 1.707l2.454.584c1.332.317 1.8 1.972.832 2.94L11.06 10l3.72 3.72a.75.75 0 0 1-1.061 1.06L10 11.06l-2.204 2.205c-.968.968-2.623.5-2.94-.833l-.583-2.453a3.081 3.081 0 0 0-1.707-2.084L1.24 7.282a1.75 1.75 0 0 1-.504-2.826Z"/></svg>
-      نظرة عامة
-    </a>
-    <a href="#repositories">
-      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
-      المستودعات
-    </a>
+  <nav class="tabs" aria-label="sections">
+    <a href="#pinned" aria-current="page"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.456.734a1.75 1.75 0 0 1 2.826.504l.613 1.327a3.081 3.081 0 0 0 2.084 1.707l2.454.584c1.332.317 1.8 1.972.832 2.94L11.06 10l3.72 3.72a.75.75 0 0 1-1.061 1.06L10 11.06l-2.204 2.205c-.968.968-2.623.5-2.94-.833l-.583-2.453a3.081 3.081 0 0 0-1.707-2.084L1.24 7.282a1.75 1.75 0 0 1-.504-2.826Z"/></svg><span class="ar">نظرة عامة</span><span class="en">Overview</span></a>
+    <a href="#repositories"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg><span class="ar">المستودعات</span><span class="en">Repositories</span></a>
   </nav>
 
-  <!-- ══ المثبّتة ══ -->
-  <h2 class="section-title" id="pinned">
-    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.456.734a1.75 1.75 0 0 1 2.826.504l.613 1.327a3.081 3.081 0 0 0 2.084 1.707l2.454.584c1.332.317 1.8 1.972.832 2.94L11.06 10l3.72 3.72a.75.75 0 0 1-1.061 1.06L10 11.06l-2.204 2.205c-.968.968-2.623.5-2.94-.833l-.583-2.453a3.081 3.081 0 0 0-1.707-2.084L1.24 7.282a1.75 1.75 0 0 1-.504-2.826Z"/></svg>
-    مثبّتة <span class="count">3</span>
-  </h2>
+  <h2 class="section-title" id="pinned"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.456.734a1.75 1.75 0 0 1 2.826.504l.613 1.327a3.081 3.081 0 0 0 2.084 1.707l2.454.584c1.332.317 1.8 1.972.832 2.94L11.06 10l3.72 3.72a.75.75 0 0 1-1.061 1.06L10 11.06l-2.204 2.205c-.968.968-2.623.5-2.94-.833l-.583-2.453a3.081 3.081 0 0 0-1.707-2.084L1.24 7.282a1.75 1.75 0 0 1-.504-2.826Z"/></svg><span class="ar">مثبّتة</span><span class="en">Pinned</span> <span class="count">3</span></h2>
 
   <div class="pinned">
 
@@ -307,20 +159,17 @@ footer .en{direction:ltr;display:inline-block}
       <div class="pin-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/photojournal">photojournal</a>
-        <span class="pin-badge">عام</span>
+        <span class="pin-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="pin-desc">
-        مفكرة يومية بالصور: صورة + عنوان + مزاج + مكان، مع تقويم وخريطة ذكريات وإحصاءات. كل شيء محلي بلا حساب ولا سحابة.
-        <span class="en">Offline photo journal for Android — photo, mood, place, calendar, map, ZIP backup.</span>
-      </p>
+      <p class="pin-desc"><span class="ar">مفكرة يومية بالصور: صورة + عنوان + مزاج + مكان، مع تقويم وخريطة ذكريات وإحصاءات. كل شيء محلي بلا حساب ولا سحابة.</span><span class="en">Offline photo journal for Android: photo, note, mood and place with a calendar, memory map and streak stats. Trip-scoped journals, printable magazine export, local backup.</span></p>
       <div class="pin-foot">
         <span class="lang"><span class="dot" style="background:#A97BFF"></span>Kotlin</span>
         <span class="lic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.227.13.49.198.758.198h1.1a1.75 1.75 0 0 1 1.75 1.75v8.5A1.75 1.75 0 0 1 13.75 15h-11.5A1.75 1.75 0 0 1 .5 13.25v-11A1.75 1.75 0 0 1 2.25.5h4.75a.75.75 0 0 1 .75.75Z"/></svg>MIT</span>
-        <span class="upd">آخر تحديث 30 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 30 نوفمبر 2026</span><span class="en">Updated Nov 30, 2026</span></span>
       </div>
       <div class="pin-actions">
-        <a class="btn primary" href="https://github.com/fahad4x4/photojournal/releases/latest/download/photojournal-release.apk">⬇ التحميل</a>
-        <a class="btn" href="https://github.com/fahad4x4/photojournal">الكود</a>
+        <a class="btn primary" href="https://github.com/fahad4x4/photojournal/releases/latest/download/photojournal-release.apk">⬇ <span class="ar">التحميل</span><span class="en">Download</span></a>
+        <a class="btn" href="https://github.com/fahad4x4/photojournal"><span class="ar">الكود</span><span class="en">Code</span></a>
       </div>
     </div>
 
@@ -328,20 +177,17 @@ footer .en{direction:ltr;display:inline-block}
       <div class="pin-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/oil-tracker-android">oil-tracker-android</a>
-        <span class="pin-badge">عام</span>
+        <span class="pin-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="pin-desc">
-        متابعة تغييرات زيت المحرك والإصلاحات: العداد، التكلفة، الموعد القادم، وإحصاءات تكلفة الكيلومتر بواجهة عربية كاملة.
-        <span class="en">Engine oil &amp; repair tracker for Android — odometer, cost, next due, cost-per-km charts.</span>
-      </p>
+      <p class="pin-desc"><span class="ar">متابعة تغييرات زيت المحرك والإصلاحات: العداد، التكلفة، الموعد القادم، وإحصاءات تكلفة الكيلومتر بواجهة عربية كاملة.</span><span class="en">Engine oil and repair tracker for Android: odometer, cost, next due date, cost-per-km statistics and charts.</span></p>
       <div class="pin-foot">
         <span class="lang"><span class="dot" style="background:#A97BFF"></span>Kotlin</span>
         <span class="lic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.227.13.49.198.758.198h1.1a1.75 1.75 0 0 1 1.75 1.75v8.5A1.75 1.75 0 0 1 13.75 15h-11.5A1.75 1.75 0 0 1 .5 13.25v-11A1.75 1.75 0 0 1 2.25.5h4.75a.75.75 0 0 1 .75.75Z"/></svg>MIT</span>
-        <span class="upd">آخر تحديث 30 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 30 نوفمبر 2026</span><span class="en">Updated Nov 30, 2026</span></span>
       </div>
       <div class="pin-actions">
-        <a class="btn primary" href="https://github.com/fahad4x4/oil-tracker-android/releases/latest/download/oil-tracker-2.2.0-release.apk">⬇ التحميل</a>
-        <a class="btn" href="https://github.com/fahad4x4/oil-tracker-android">الكود</a>
+        <a class="btn primary" href="https://github.com/fahad4x4/oil-tracker-android/releases/latest/download/oil-tracker-2.2.0-release.apk">⬇ <span class="ar">التحميل</span><span class="en">Download</span></a>
+        <a class="btn" href="https://github.com/fahad4x4/oil-tracker-android"><span class="ar">الكود</span><span class="en">Code</span></a>
       </div>
     </div>
 
@@ -349,29 +195,23 @@ footer .en{direction:ltr;display:inline-block}
       <div class="pin-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/NutDay">NutDay</a>
-        <span class="pin-badge">عام</span>
+        <span class="pin-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="pin-desc">
-        صوّر ثلاث لحظات سريعة بالكاميرا، واحصل على فيلم مربع قصير بعناوين وستيكرات. يعمل بلا إنترنت وبلا حساب.
-        <span class="en">Three camera moments, one shareable square mini-movie. CameraX + Media3 Transformer.</span>
-      </p>
+      <p class="pin-desc"><span class="ar">صوّر ثلاث لحظات سريعة بالكاميرا، واحصل على فيلم مربع قصير بعناوين وستيكرات. يعمل بلا إنترنت وبلا حساب.</span><span class="en">Three camera moments, one shareable square mini-movie built with CameraX and Media3 Transformer.</span></p>
       <div class="pin-foot">
         <span class="lang"><span class="dot" style="background:#A97BFF"></span>Kotlin</span>
-        <span class="upd">آخر تحديث 30 نوفمبر 2026</span>
+        
+        <span class="upd"><span class="ar">آخر تحديث 30 نوفمبر 2026</span><span class="en">Updated Nov 30, 2026</span></span>
       </div>
       <div class="pin-actions">
-        <a class="btn primary" href="https://github.com/fahad4x4/NutDay/releases/latest/download/NutDay-1.1.0-release.apk">⬇ التحميل</a>
-        <a class="btn" href="https://github.com/fahad4x4/NutDay">الكود</a>
+        <a class="btn primary" href="https://github.com/fahad4x4/NutDay/releases/latest/download/NutDay-1.1.0-release.apk">⬇ <span class="ar">التحميل</span><span class="en">Download</span></a>
+        <a class="btn" href="https://github.com/fahad4x4/NutDay"><span class="ar">الكود</span><span class="en">Code</span></a>
       </div>
     </div>
 
   </div>
 
-  <!-- ══ المستودعات ══ -->
-  <h2 class="section-title" id="repositories">
-    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
-    المستودعات <span class="count">19</span>
-  </h2>
+  <h2 class="section-title" id="repositories"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg><span class="ar">المستودعات</span><span class="en">Repositories</span> <span class="count">19</span></h2>
 
   <div class="repolist">
 
@@ -379,12 +219,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/solus-helper">solus-helper</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">أمر واحد سهل لإدارة Solus من الطرفية: تثبيت، تحديث، رجوع، إصلاح، بقائمة عربية وإنجليزية.</p>
+      <p class="repo-desc"><span class="ar">أمر واحد سهل لإدارة Solus من الطرفية: تثبيت، تحديث، رجوع، إصلاح، بقائمة عربية وإنجليزية.</span><span class="en">Friendly terminal helper for Solus OS: one short command (sol) for eopkg install, search, update, rollback and repair.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#89e051"></span>Shell</span>
-        <span class="upd">آخر تحديث 30 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -392,12 +232,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/global-motion-banner">global-motion-banner</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">بانرات متحركة وثابتة وسلايدر لـ GetSimple CMS، مع جدولة واستهداف للصفحات ودعم RTL.</p>
+      <p class="repo-desc"><span class="ar">بانرات متحركة وثابتة وسلايدر لـ GetSimple CMS، مع جدولة واستهداف للصفحات ودعم RTL.</span><span class="en">Multi-type banner plugin for GetSimple CMS: marquee, static, fade, slider & sticky banners with scheduling.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#4F5D95"></span>PHP</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -405,12 +245,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/Visitor-Counter">Visitor-Counter</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">عداد زوار وإحصائيات يومية للوحة تحكم GetSimple CMS CE.</p>
+      <p class="repo-desc"><span class="ar">عداد زوار وإحصائيات يومية للوحة تحكم GetSimple CMS CE.</span><span class="en">Visitor statistics plugin for GetSimple CMS CE: daily and total visits, online now, dashboard.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#4F5D95"></span>PHP</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -418,12 +258,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/TripSplit">TripSplit</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">تقسيم مصاريف الرحلات الجماعية بعدل: صندوق مشترك، تسويات، وتقارير PDF.</p>
+      <p class="repo-desc"><span class="ar">تقسيم مصاريف الرحلات الجماعية بعدل: صندوق مشترك، تسويات، وتقارير PDF.</span><span class="en">Split group trip expenses fairly: shared kitty, personal payments, settlements and PDF reports.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#4F5D95"></span>PHP</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -431,12 +271,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/arabic-to-English-letters">arabic-to-English-letters</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">تحويل أسماء الملفات العربية إلى حروف إنجليزية بأمان، مع معاينة قبل التنفيذ ومعالجة التعارضات.</p>
+      <p class="repo-desc"><span class="ar">تحويل أسماء الملفات العربية إلى حروف إنجليزية بأمان، مع معاينة قبل التنفيذ ومعالجة التعارضات.</span><span class="en">Rename Arabic file names to Latin letters with dry-run and safe collision handling.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -444,12 +284,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/Formatting-poetry-verses">Formatting-poetry-verses</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">تنسيق أبيات الشعر العربي (صدر وعجز) ونسخها بشكل مرتب.</p>
+      <p class="repo-desc"><span class="ar">تنسيق أبيات الشعر العربي (صدر وعجز) ونسخها بشكل مرتب.</span><span class="en">Format Arabic poetry verses side by side and copy them cleanly.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#f1e05a"></span>JavaScript</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -457,12 +297,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/brand-identity-storybook">brand-identity-storybook</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">عرض تفاعلي لدليل الهوية البصرية ومكوّنات الواجهة.</p>
+      <p class="repo-desc"><span class="ar">عرض تفاعلي لدليل الهوية البصرية ومكوّنات الواجهة.</span><span class="en">Interactive Storybook for brand identity and a UI style guide.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#f1e05a"></span>JavaScript</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -470,12 +310,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/convert-a-mp3-to-mp4">convert-a-mp3-to-mp4</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">تحويل الصوتيات إلى فيديو بصورة ثابتة عبر FFmpeg، جاهز لليوتيوب.</p>
+      <p class="repo-desc"><span class="ar">تحويل الصوتيات إلى فيديو بصورة ثابتة عبر FFmpeg، جاهز لليوتيوب.</span><span class="en">Turn MP3 files into MP4 videos with a static cover image using FFmpeg.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#89e051"></span>Shell</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -483,12 +323,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/resize_videos">resize_videos</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">تصغير الفيديوهات 50% دفعة واحدة.</p>
+      <p class="repo-desc"><span class="ar">تصغير الفيديوهات 50% دفعة واحدة.</span><span class="en">Batch-resize videos to 50% with FFmpeg.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#89e051"></span>Shell</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -496,12 +336,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/resized-photo">resized-photo</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">تصغير الصور 50% من سطر الأوامر.</p>
+      <p class="repo-desc"><span class="ar">تصغير الصور 50% من سطر الأوامر.</span><span class="en">Batch-resize photos to 50% from the command line.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#89e051"></span>Shell</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -509,12 +349,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/measure-internet">measure-internet</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">قياس سرعة التحميل والرفع والبنق من الطرفية.</p>
+      <p class="repo-desc"><span class="ar">قياس سرعة التحميل والرفع والبنق من الطرفية.</span><span class="en">Measure download, upload and ping from the terminal.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#89e051"></span>Shell</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -522,12 +362,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/check-web-site">check-web-site</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">فحص قائمة مواقع ومعرفة الشغّال والواقف.</p>
+      <p class="repo-desc"><span class="ar">فحص قائمة مواقع ومعرفة الشغّال والواقف.</span><span class="en">Check a list of websites and report which are UP or DOWN.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -535,12 +375,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/APT-DEBIAN-Os-up-Date-System">APT-DEBIAN-Os-up-Date-System</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">تحديث النظام كامل بأمر واحد على Debian/Ubuntu: تحديث، تنظيف، وإزالة غير المستخدم.</p>
+      <p class="repo-desc"><span class="ar">تحديث النظام كامل بأمر واحد على Debian/Ubuntu: تحديث، تنظيف، وإزالة غير المستخدم.</span><span class="en">One-command update for Debian/Ubuntu: update, upgrade, clean, autoremove and Flatpak.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#89e051"></span>Shell</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -548,12 +388,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/Solus-Os-up-Date-System">Solus-Os-up-Date-System</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">تحديث آمن لنظام Solus بأمر واحد.</p>
+      <p class="repo-desc"><span class="ar">تحديث آمن لنظام Solus بأمر واحد.</span><span class="en">One-command safe update script for Solus OS (eopkg + Flatpak).</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#89e051"></span>Shell</span>
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -561,11 +401,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/fahad4x4">fahad4x4</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">الملف التعريفي للحساب (Profile README).</p>
+      <p class="repo-desc"><span class="ar">الملف التعريفي للحساب (Profile README).</span><span class="en">Profile README for the account.</span></p>
       <div class="repo-meta">
-        <span class="upd">آخر تحديث 27 نوفمبر 2026</span>
+        
+        <span class="upd"><span class="ar">آخر تحديث 27 نوفمبر 2026</span><span class="en">Updated Nov 27, 2026</span></span>
       </div>
     </div>
 
@@ -573,12 +414,12 @@ footer .en{direction:ltr;display:inline-block}
       <div class="repo-head">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
         <a href="https://github.com/fahad4x4/fahad4x4.github.io">fahad4x4.github.io</a>
-        <span class="repo-badge">عام</span>
+        <span class="repo-badge"><span class="ar">عام</span><span class="en">Public</span></span>
       </div>
-      <p class="repo-desc">هذه الصفحة نفسها — صفحة المشاريع والملف الشخصي.</p>
+      <p class="repo-desc"><span class="ar">هذه الصفحة نفسها — صفحة المشاريع والملف الشخصي.</span><span class="en">This page — projects and profile.</span></p>
       <div class="repo-meta">
         <span class="lang"><span class="dot" style="background:#e34c26"></span>HTML</span>
-        <span class="upd">آخر تحديث 30 نوفمبر 2026</span>
+        <span class="upd"><span class="ar">آخر تحديث 30 نوفمبر 2026</span><span class="en">Updated Nov 30, 2026</span></span>
       </div>
     </div>
 
@@ -587,22 +428,28 @@ footer .en{direction:ltr;display:inline-block}
 
 <footer>
   <div class="wrap">
-    <span class="en">© 2026 Fahad ALGhathbar</span>
-    <span>مبني بـ HTML واحد — بلا إطار عمل ولا تتبّع</span>
+    <span>© 2026 Fahad ALGhathbar</span>
+    <span><span class="ar">صفحة واحدة بـ HTML — بلا إطار عمل ولا تتبّع</span><span class="en">Single HTML page — no framework, no tracking</span></span>
     <a href="https://github.com/fahad4x4">@fahad4x4</a>
   </div>
 </footer>
 
 <script>
 (function(){
-  var btn=document.getElementById('themeToggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    var cur=document.documentElement.getAttribute('data-theme');
-    var next=cur==='light'?'dark':'light';
-    document.documentElement.setAttribute('data-theme',next);
+  var html=document.documentElement;
+  var lt=document.getElementById('langToggle');
+  if(lt)lt.addEventListener('click',function(){
+    var next=html.getAttribute('data-lang')==='ar'?'en':'ar';
+    html.setAttribute('data-lang',next);
+    html.setAttribute('dir',next==='ar'?'rtl':'ltr');
+    html.setAttribute('lang',next);
+    try{localStorage.setItem('fahad4x4-lang',next)}catch(e){}
+  });
+  var tt=document.getElementById('themeToggle');
+  if(tt)tt.addEventListener('click',function(){
+    var next=html.getAttribute('data-theme')==='light'?'dark':'light';
+    html.setAttribute('data-theme',next);
     try{localStorage.setItem('fahad4x4-theme',next)}catch(e){}
-    btn.setAttribute('aria-label',next==='light'?'تفعيل الوضع الداكن':'تفعيل الوضع الفاتح');
   });
 })();
 </script>
