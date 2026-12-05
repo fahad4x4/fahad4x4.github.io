@@ -113,6 +113,12 @@ html[data-theme="light"] .iconbtn .sun{display:none}
 footer{border-top:1px solid var(--border);margin-top:40px;padding:24px 0 48px;color:var(--fg-muted);font-size:12px}
 footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--fg-muted)}footer a:hover{color:var(--accent)}
+footer .footnote{flex-basis:100%;margin:0;padding-top:14px;border-top:1px solid var(--border-muted);font-size:12px;line-height:1.8;max-width:78ch}
+footer .footnote .en{display:block;margin-top:2px;opacity:.85}
+.note{margin:4px 0 24px;padding:14px 16px;background:var(--canvas-subtle);border:1px solid var(--border);border-inline-start:3px solid var(--accent);border-radius:6px;font-size:13.5px;line-height:1.85;color:var(--fg-muted)}
+.note-title{display:block;margin-bottom:3px;font-size:13px;font-weight:600;color:var(--fg)}
+.note p{margin:0}
+.note .en{display:block;margin-top:6px;font-size:13px}
 @media (max-width:640px){.profile{gap:16px;padding:24px 0 16px}.avatar{width:80px;height:80px}.name h1{font-size:20px}.handle{font-size:16px}.profile-actions{margin-inline-start:0;width:100%}.pinned{grid-template-columns:1fr}.topnav a{padding:6px}}
 </style>
 </head>
@@ -159,6 +165,11 @@ footer a{color:var(--fg-muted)}footer a:hover{color:var(--accent)}
       <a class="btn" href="https://abufaisal.info">✈️ <span class="ar">فهد المسافر</span><span class="en">Travel blog</span></a>
     </div>
   </header>
+
+  <aside class="note" role="note" aria-label="ملاحظة عن طبيعة المشاريع">
+    <span class="note-title"><span class="ar">طبيعة هذه المشاريع</span><span class="en">What these projects are</span></span>
+    <p><span class="ar">كل ما هنا هواية شخصية: أبنيه لأني أستمتع ببنائه وأحتاجه فعلًا. بعضه ناضج، وبعضه مجرد تجربة — لا منتجات تجارية ولا فريق خلفها. تُقدَّم كما هي دون ضمان، والتحديثات تأتي حين يتوفر الوقت. الكود مفتوح، وترخيص كل مشروع (MIT أو GPL) يحكم كيف تستفيد منه.</span><span class="en">Everything here is a personal hobby: built because I enjoy it and genuinely need it. Some of it is polished, some is an experiment — no commercial products, no team behind them. Provided as-is, without warranty, and updates arrive when time allows. The code is open, and each project's licence (MIT or GPL) governs how you may use it.</span></p>
+  </aside>
 
   <nav class="tabs" aria-label="sections">
     <a href="#pinned" aria-current="page"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.456.734a1.75 1.75 0 0 1 2.826.504l.613 1.327a3.081 3.081 0 0 0 2.084 1.707l2.454.584c1.332.317 1.8 1.972.832 2.94L11.06 10l3.72 3.72a.75.75 0 0 1-1.061 1.06L10 11.06l-2.204 2.205c-.968.968-2.623.5-2.94-.833l-.583-2.453a3.081 3.081 0 0 0-1.707-2.084L1.24 7.282a1.75 1.75 0 0 1-.504-2.826Z"/></svg><span class="ar">نظرة عامة</span><span class="en">Overview</span></a>
@@ -520,6 +531,7 @@ footer a{color:var(--fg-muted)}footer a:hover{color:var(--accent)}
     <span>© 2026 Fahad ALGhathbar</span>
     <span><span class="ar">صفحة واحدة بـ HTML — بلا إطار عمل ولا تتبّع</span><span class="en">Single HTML page — no framework, no tracking</span></span>
     <a href="https://github.com/fahad4x4">@fahad4x4</a>
+    <p class="footnote"><span class="ar">مشاريع جانبية أصنعها في وقتي الخاص بدافع المتعة والتعلّم، وأحتاجها في يومي — تُقدَّم كما هي، بلا التزام بالدعم أو التحديث.</span><span class="en">Side projects built in my own time for fun, learning and personal need — provided as-is, with no support or update obligation.</span></p>
   </div>
 </footer>
 
